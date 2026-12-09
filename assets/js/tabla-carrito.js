@@ -36,8 +36,7 @@ function mostrarCarrito() {
     // si el JSON cargó, están todos; si falló, solo los de mi catálogo
     const items = carrito.filter(item => catalogo.productos.some(p => p.id === item.id));
 
-    document.querySelector("#carrito-cuerpo").innerHTML = carrito.map(crearFila).join("");
-
+document.querySelector("#carrito-cuerpo").innerHTML = items.map(crearFila).join("");
     let total = 0;
 
     for (const item of items) {

@@ -96,3 +96,15 @@
         color: var(--color-text-secondary);
     }
 }
+@media (max-width:850px){
+    .div-contacto{
+        grid-template-columns: 1fr;
+    }
+    .form{
+        width: 100%;
+    }
+    .form input, .form textarea{
+        box-sizing: border-box;
+        min-width: 0;
+    }
+}

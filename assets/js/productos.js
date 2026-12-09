@@ -6,7 +6,7 @@ function crearTarjeta(producto) {
         : `${ubicacionArchivo}assets/img/${producto.imagen}`;
     return `
         <article class="prod-dest">
-                    <a href="#" class="ver-detalle" data-id="${producto.id}" title="Ver detalle">
+            <a href="#" class="ver-detalle" data-id="${producto.id}" title="Ver detalle">
 
             <img src="${imagen}" alt="${producto.nombre}">
             <h4 class="titulo-producto">${producto.nombre}</h4>
@@ -19,7 +19,6 @@ function crearTarjeta(producto) {
                 
                 <button class="btn-agregar" data-id="${producto.id}"><i class="fas fa-cart-plus"></i></button>
             </div>
-        </article>
         </article>
     `;
 }
