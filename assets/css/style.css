@@ -53,7 +53,10 @@ button:active:not(:disabled){
     margin-left: auto;   /* lo manda a la derecha del header */
     background-color: var(--color-secondary);
     padding: 0.8rem;
-    font-size: 1.5rem;
+    i{
+        font-size: 1.2rem;
+
+    }
     border: none;
     border-radius: var(--border-radius);
     cursor: pointer;
@@ -126,6 +129,16 @@ button:active:not(:disabled){
         text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.97);
     }
 }
+.mensaje-error{
+    grid-column: 1 / -1;   /* en el celu, que ocupe las dos columnas */
+    padding: 2rem;
+    background-color: var(--color-danger);
+    border-radius: var(--border-radius);
+    color: var(--color-text-primary);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+}
 .productos-dest-section{
     padding-top: 3rem;
 }
@@ -162,6 +175,15 @@ button:active:not(:disabled){
     p{
         font-size:1.2rem;
     }
+    .ver-detalle{
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        text-decoration: none;
+    }
+    .ver-detalle:hover h4{
+        text-decoration: underline;
+    }
 
     .precio{
         display: flex;
@@ -177,7 +199,7 @@ button:active:not(:disabled){
         }
        
         .btn-agregar{
-    background-color: var(--color-quaternary);
+            background-color: var(--color-quaternary);
             padding: 1rem;
             border:none;
             border-radius: var(--border-radius);
@@ -188,15 +210,14 @@ button:active:not(:disabled){
                 font-size: 2rem;
             }
         }
-        .btn-agregar:disabled,
-.btn-agregar:disabled i{
-    cursor: not-allowed;
-}
+        .btn-agregar:disabled,.btn-agregar:disabled i{
+            cursor: not-allowed;
+        }
 
-.btn-agregar:disabled{
-    opacity: 0.4;
-}
-    
+        .btn-agregar:disabled{
+            opacity: 0.4;
+        }
+        
     }
 }
 .prod-dest .sin-stock{
@@ -208,10 +229,10 @@ button:active:not(:disabled){
     padding-top:2rem;
 
     .resenia-div{
-        display:flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        justify-items: center;
         gap: 1rem;
-        justify-content: center;
 
         .resenia-article{
             display: flex;
@@ -257,82 +278,49 @@ button:active:not(:disabled){
 
 
 .footer{
-    color: var(--color-text-secondary);
-    position:sticky;
-    bottom:0;
+    position: sticky;
+    bottom: 0;
     left: 0;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
 
-    .footer-content{
-            color: var(--color-text-secondary);
-
-        display:flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-
+    a{
+        text-decoration: none;
     }
-    .contacto{
-            color: var(--color-text-secondary);
 
+    /* renglón de arriba: contacto y redes */
+     /* arriba: contacto en un renglón y redes en otro */
+    .contacto{
         display: flex;
         flex-direction: column;
-        justify-content: center;
         align-items: center;
-        gap: 0.2rem;
-        box-sizing: border-box; 
+        gap: 0.4rem;
 
         h4 a{
             font-size: 1.2rem;
-            text-decoration: none;
-            color: var(--color-text-secondary);
-
-            i{
-                color: var(--color-text-secondary);
-            }
         }
         h5{
             font-size: 1rem;
-            color: var(--color-text-secondary);
         }
-        .social-icons{
+        .redes-footer, .social-icons{
             display: flex;
-            flex-direction: row;
-            justify-content: space-around;
+            align-items: center;
             gap: 0.5rem;
-            i{
-                color: var(--color-text-secondary);
-            }
         }
     }
+    /* renglón de abajo: línea y menú */
     .footer-home{
-            color: var(--color-text-secondary);
+        border-top: 1px solid var(--color-secondary);
+        padding-top: 0.5rem;
 
-         .lista-menu-ppal{
-        display: flex;
-        flex-direction: column;
-        list-style: none;
-         gap: 0.2rem;
-             color: var(--color-text-secondary);
-
-
-
-        li a{
-            text-decoration: none;
-            color: var(--color-text-secondary);
-            font-size:  1rem;
-
-            i{
-                color: var(--color-text-secondary);
-            }
+        .lista-menu-ppal{
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
         }
-    }
     }
 }
-
 .icono-carrito{
     position: relative;
 }
@@ -363,7 +351,10 @@ button:active:not(:disabled){
     color: var(--color-text-primary);
 }
 
-
+/* color del footer, para que se lea sobre el azul */
+.footer :is(a, i, h5, span){
+    color: var(--color-text-primary) !important;
+}
 
 @media(max-width:1150px){
     .banner{
@@ -508,24 +499,49 @@ button:active:not(:disabled){
 
     }
 
-       .productos-dest-div{
+       .main :is(.productos-dest-div, .productos-div){
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));   /* dos columnas iguales */
+        gap: 0.6rem;
+
         .prod-dest{
-            max-width: 350px;
-            
+            max-width: none;
+            margin: 0;
+            padding: 0.6rem;
+            justify-content: space-between;
+            gap: 0.3rem;
+
             img{
-               max-height: 200px;
-
+                height: 110px;
+                object-fit: contain;   /* que no se deforme */
             }
-
             h4{
-             font-size: 20px;
-
+                font-size: 1.1rem;
             }
+            /* descripción: 3 renglones y puntos suspensivos */
             p{
-                font-size:1rem;
+                font-size: 0.75rem;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 3;
+                overflow: hidden;
+            }
+            .precio{
+                justify-content: space-between;
+            }
+            h5{
+                font-size: 1.2rem;
+                padding: 0;
+            }
+             .btn-agregar{
+                padding: 0.5rem;
+            }
+            .btn-agregar i{
+                font-size: 1rem;
             }
         }
     }
+
 
     .resenia-section{
         .resenia-div{
@@ -535,35 +551,47 @@ button:active:not(:disabled){
         }
 
     }
+     .footer{
+        .contacto{
+            h4 a{
+                font-size: 0.8rem;
+            }
+            h5{
+                display: none;
+            }
+        }
+
+        .footer-home{
+            .lista-menu-ppal{
+                li a{
+                    font-size: 1.2rem;
+                }
+                span{
+                    display: none;
+                }
+            }
+        }
+    }
+
 }
 
-@media (max-width:400px){
+@media (max-width:470px){
     .header{
         .logo{
             max-width: 70px;
         }
        .titulo-header{
         h1{
-            font-size:40px;
+            font-size:30px;
         }
        }
     }
+    .btn-tema{
+        i{
+             font-size:15px ;
 
-    .footer{
-        .footer-content{
-            .contacto{
-                h4 a{
-                    font-size:0.8rem;
-                }
-            }
-        }
-        .footer-home{
-            .lista-menu-ppal{
-                li a{
-                    font-size:0.8rem;
-                }
-            }
         }
     }
 }
+
 

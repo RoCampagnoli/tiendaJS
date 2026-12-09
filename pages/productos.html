@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../assets/css/variables.css">
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/producto.css">
+            <link rel="stylesheet" href="../assets/css/detalle.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Englebert&family=Geom:ital,wght@0,300..900;1,300..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
@@ -27,10 +29,12 @@
         </section>
         <section class="menu-lateral">
             <nav class="nav-menu-lateral">
+                    <button type="button" class="btn-categorias" aria-expanded="false"><i class="fas fa-bars"></i> Categorías</button>
+
                 <h3>Categorías</h3>
                 <ul class="lista-menu-lateral">
-                    <li><a href="productos.html">Todos</a></li>
-                    <li><a href="#auriculares">Auriculares <i class="fas fa-headphones"> </i> </a></li>
+<li><a href="#todos" class="activa">Todos</a></li>                   
+ <li><a href="#auriculares">Auriculares <i class="fas fa-headphones"> </i> </a></li>
                     <li><a href="#cargadores">Cargadores <i class="fas fa-bolt"> </i> </a></li>
                     <li><a href="#cables">Cables <i class="fas fa-plug"> </i> </a></li>
                     <li><a href="#parlantes">Parlantes <i class="fas fa-volume-up"> </i> </a></li>
@@ -83,7 +87,10 @@
     <footer class="footer"></footer>
 
     <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/menuBurger.js"></script>
     <script src="../assets/js/productos.js"></script>
+        <script src="../assets/js/detalle.js"></script>
+
     <script src="../assets/js/carrito.js"></script>
 
 </body>

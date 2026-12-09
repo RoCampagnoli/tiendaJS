@@ -1,5 +1,14 @@
 const ubicacionArchivo= window.location.pathname.includes("/pages/") ? "../" : "./";
 
+// Si una imagen no carga, pongo la de default
+document.addEventListener("error", (e) => {
+    const imagen = e.target;
+
+    if (imagen.tagName === "IMG" && !imagen.dataset.fallo) {
+        imagen.dataset.fallo = "si";   // la marco, para no repetir sin fin si también falla la default
+        imagen.src = `${ubicacionArchivo}assets/img/default.png`;
+    }
+}, true);
 
 document.querySelector(".header").innerHTML=`
 
@@ -40,22 +49,23 @@ document.querySelector(".footer").innerHTML = `
     <div class="footer-content">
         <section id="contacto" class="contacto">
             <h4><a href="${ubicacionArchivo}pages/contacto.html"><i class="fas fa-envelope"></i> Contactate con nosotros</a></h4>
-            <h5>Nuestras redes</h5>
-            <div class="social-icons">
-                <i class="fab fa-facebook"></i>
-                <i class="fab fa-instagram"></i>
-                <i class="fab fa-linkedin"></i>
-                <i class="fab fa-telegram"></i>
+            <div class="redes-footer">
+                <h5>Nuestras redes</h5>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-linkedin"></i>
+                    <i class="fab fa-telegram"></i>
+                </div>
             </div>
         </section>
     </div>
     <div class="footer-home">
         <ul class="lista-menu-ppal">
-            <li><a href="${ubicacionArchivo}index.html"><i class="fas fa-home"></i> Inicio</a></li>
-            <li><a href="${ubicacionArchivo}pages/productos.html"><i class="fas fa-store"></i> Productos</a></li>
-            <li><a href="${ubicacionArchivo}index.html#resenia"><i class="fas fa-comment"></i> Reseñas</a></li>
-            <li><a href="${ubicacionArchivo}pages/contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
-            <li><a href="${ubicacionArchivo}pages/carrito.html"><i class="fas fa-shopping-cart"></i> Carrito</a></li>
+            <li><a href="${ubicacionArchivo}index.html" aria-label="Inicio"><i class="fas fa-home"></i> <span>Inicio</span></a></li>
+            <li><a href="${ubicacionArchivo}pages/productos.html" aria-label="Productos"><i class="fas fa-store"></i> <span>Productos</span></a></li>
+            <li><a href="${ubicacionArchivo}index.html#resenia" aria-label="Reseñas"><i class="fas fa-comment"></i> <span>Reseñas</span></a></li>
+            <li><a href="${ubicacionArchivo}pages/carrito.html" aria-label="Carrito"><i class="fas fa-shopping-cart"></i> <span>Carrito</span></a></li>
         </ul>
     </div>
 `;
