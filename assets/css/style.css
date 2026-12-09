@@ -139,6 +139,14 @@ button:active:not(:disabled){
     font-weight: bold;
     text-align: center;
 }
+.mensaje-carga, .mensaje-carga i{
+    grid-column: 1 / -1;
+    padding: 2rem;
+    background-color: var(--color-quaternary);
+    color: var(--color-text-secondary);
+    font-size: 1.2rem;
+    text-align: center;
+}
 .productos-dest-section{
     padding-top: 3rem;
 }

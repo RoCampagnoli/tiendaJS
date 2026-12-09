@@ -11,7 +11,7 @@ function crearFila(item) {
     return `
         <tr>
                         
-            <td><img src="${imagen}" alt="${producto.nombre}" class="prod-tabla-img"></td>
+            <td><img src="${imagen}" alt="${producto.nombre}" class="prod-tabla-img" loading="lazy"></td>
             
             <td>${producto.nombre}</td>
             <td>$${producto.precio.toFixed(2)}</td>
@@ -37,6 +37,14 @@ function mostrarCarrito() {
     const items = carrito.filter(item => catalogo.productos.some(p => p.id === item.id));
 
 document.querySelector("#carrito-cuerpo").innerHTML = items.map(crearFila).join("");
+// si no hay nada, aviso
+    if (items.length === 0) {
+        document.querySelector("#carrito-cuerpo").innerHTML = `
+            <tr class="fila-vacia">
+                <td colspan="6">Tu carrito está vacío. <a href="productos.html">Ver productos</a></td>
+            </tr>
+        `;
+    }
     let total = 0;
 
     for (const item of items) {

@@ -153,6 +153,12 @@
                 padding: 0.8rem 0;
                 border-bottom: 1px solid var(--color-primary);
             }
+            tbody tr.fila-vacia{
+                display: block;
+            }
+            tbody tr.fila-vacia td{
+                text-align: center;
+            }
             tbody td:nth-child(1){ grid-area: foto; }
             tbody td:nth-child(2){ grid-area: nombre; font-weight: bold; }
             tbody td:nth-child(3){ grid-area: precio; }
@@ -197,4 +203,12 @@
         padding: 0.6rem 0.3rem;
         font-size: 0.85rem;
     }
+}
+
+.fila-vacia td{
+    padding: 2rem;
+}
+.fila-vacia a{
+    color: var(--color-quaternary);
+    font-weight: bold;
 }

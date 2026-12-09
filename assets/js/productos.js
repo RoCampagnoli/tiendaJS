@@ -8,7 +8,7 @@ function crearTarjeta(producto) {
         <article class="prod-dest">
             <a href="#" class="ver-detalle" data-id="${producto.id}" title="Ver detalle">
 
-            <img src="${imagen}" alt="${producto.nombre}">
+            <img src="${imagen}" alt="${producto.nombre}" loading="lazy">
             <h4 class="titulo-producto">${producto.nombre}</h4>
                  <p>${producto.descripcion}</p>
          </a>        
@@ -71,6 +71,12 @@ async function pedirProductos(url) {
 // Primero intenta con la API; si falla, con el JSON local
 
 async function cargarProductos() {
+     // muestro el mensaje mientras espero
+    const contenedor = document.querySelector(".productos-dest-div, .productos-todos");
+    if (contenedor) {
+        contenedor.insertAdjacentHTML("afterbegin", `<p class="mensaje-carga"><i class="fas fa-spinner fa-spin"></i> Cargando productos...</p>`);
+    }
+
     try {
         catalogo.productos = await pedirProductos(URL_API);
 
@@ -81,6 +87,11 @@ async function cargarProductos() {
         } catch (error) {
             console.error("Tampoco se pudo leer el JSON:", error);
         }
+    }
+     // ya llegó (o falló): saco el mensaje
+    const mensajeCarga = document.querySelector(".mensaje-carga");
+    if (mensajeCarga) {
+        mensajeCarga.remove();
     }
         dibujarTarjetas();   // con lo que haya: el JSON o el catálogo
 
