@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" href="../assets/img/logo.png" type="image/x-icon">
-    <title>Productos</title>
+    <title>Mi carrito</title>
     <link rel="stylesheet" href="../assets/css/variables.css">
     <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/producto.css">
+    <link rel="stylesheet" href="../assets/css/carrito.css">
+        <link rel="stylesheet" href="../assets/css/modalPago.css">
+
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Englebert&family=Geom:ital,wght@0,300..900;1,300..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
@@ -20,7 +23,60 @@
      <nav class="nav-menu-ppal">
     </nav>
 
+    <dialog id="modal-pago" class="modal-pago" aria-label="Confirmar compra">
+            <button type="button" id="cerrar-modal" class="btn-cerrar" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+
+        <form id="form-pago">
+            <h3>Medios de pago</h3>
+
+            <div class="mediosP">
+                <label><input type="radio" name="pago" value="tarjeta" required > <i class="fas fa-credit-card"></i> Tarjeta</label>
+                <label><input type="radio" name="pago" value="transferencia"> <i class="fas fa-university"></i> Transferencia</label>
+                <label><input type="radio" name="pago" value="efectivo"> <i class="fas fa-money-bill"></i> Efectivo</label>
+            </div>
+      
+        <p class="total-pago">Total: <span id="total-modal"></span></p>
+        <button type="submit" class="btn-confirmar">Pagar</button>
+    </form>
+    <p id="mensaje-compra" role="status"></p>
+</dialog>
 <main class="main">
+        <h2><i class="fas fa-shopping-cart"></i> Carrito de compras</h2>
+
+        <section class="carrito-section">
+<div class="tabla-container">
+    <table id="carrito-table" class="tabla">
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="carrito-cuerpo">
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Total:</td>
+                    <td id="carrito-total">$0.00</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+    </table>
+
+</div>
+<div class="botones">
+   <button id="vaciar-carrito" class="btn-borrar"><i class="fas fa-trash"></i>  Vaciar Carrito </button>
+    <button id="confirmar-carrito" class="btn-confirmar"><i class="fas fa-check"></i> Confirmar Compra </button>
+</div>
+        
+ 
+</section> 
+   
+  
 
     </main>
 
@@ -28,7 +84,10 @@
 </footer>
 
 <script src="../assets/js/layout.js"></script>
-
+<script src="../assets/js/productos.js"></script>
+<script src="../assets/js/carrito.js"></script>
+<script src="../assets/js/tabla-carrito.js"></script>
+<script src="../assets/js/modalPago.js"></script>
     
 </body>
 </html>

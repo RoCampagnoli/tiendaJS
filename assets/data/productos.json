@@ -1,0 +1,252 @@
+[
+    {
+        "id": 0,
+        "nombre": "Auricular Orejas de gato",
+        "categoria": "auriculares",
+        "precio": 49.99,
+        "stock": 10,
+        "descripcion": "Auriculares con diseño de orejas de gato, sonido envolvente y micrófono incorporado.",
+        "imagen": "auri gatito.webp",
+        "destacado": true
+    },
+    {
+        "id": 1,
+        "nombre": "Cargador Rápido Pro21",
+        "categoria": "cargadores",
+        "precio": 29.99,
+        "stock": 20,
+        "descripcion": "Cargador rápido con tecnología de carga inteligente, compatible con múltiples dispositivos.",
+        "imagen": "pro21iph.jpg",
+        "destacado": true
+    },
+    {
+        "id": 2,
+        "nombre": "Parlante Astronauta",
+        "categoria": "parlantes",
+        "precio": 89.99,
+        "stock": 15,
+        "descripcion": "Parlante con diseño de astronauta, calidad de sonido superior y conectividad Bluetooth.",
+        "imagen": "parlante astro.webp",
+        "destacado": true
+    },
+    {
+        "id": 3,
+        "nombre": "Cable USB 3.1",
+        "categoria": "cables",
+        "precio": 49.99,
+        "stock": 10,
+        "descripcion": "Cable de alta velocidad para transferencia de datos y carga rápida. Cable de 2 metros tipo C.",
+        "imagen": "cable2m.webp",
+        "destacado": false
+    },
+    {
+        "id": 4,
+        "nombre": "Apple AirPods",
+        "categoria": "auriculares",
+        "precio": 129.99,
+        "stock": 67,
+        "descripcion": "Auriculares inalámbricos con estuche de carga, livianos y fáciles de conectar.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 5,
+        "nombre": "Apple AirPods Max",
+        "categoria": "auriculares",
+        "precio": 549.99,
+        "stock": 59,
+        "descripcion": "Auriculares de vincha inalámbricos con cancelación de ruido y sonido de alta fidelidad.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 6,
+        "nombre": "Beats Flex",
+        "categoria": "auriculares",
+        "precio": 49.99,
+        "stock": 50,
+        "descripcion": "Auriculares inalámbricos con cable al cuello, cómodos para usar todo el día.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 7,
+        "nombre": "Cargador para iPhone",
+        "categoria": "cargadores",
+        "precio": 19.99,
+        "stock": 31,
+        "descripcion": "Cargador de pared compacto, ideal para llevar a todos lados.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 8,
+        "nombre": "Cargador Inalámbrico AirPower",
+        "categoria": "cargadores",
+        "precio": 79.99,
+        "stock": 1,
+        "descripcion": "Base de carga inalámbrica para cargar tus dispositivos sin cables.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 9,
+        "nombre": "Batería Portátil MagSafe",
+        "categoria": "cargadores",
+        "precio": 99.99,
+        "stock": 1,
+        "descripcion": "Batería magnética que se pega al celular y lo carga mientras lo usás.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 10,
+        "nombre": "Amazon Echo Plus",
+        "categoria": "parlantes",
+        "precio": 99.99,
+        "stock": 61,
+        "descripcion": "Parlante inteligente con asistente de voz para escuchar música y controlar tu casa.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 11,
+        "nombre": "HomePod Mini",
+        "categoria": "parlantes",
+        "precio": 99.99,
+        "stock": 27,
+        "descripcion": "Parlante inteligente compacto con sonido potente y asistente de voz.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 12,
+        "nombre": "iPhone 13 Pro",
+        "categoria": "celulares",
+        "precio": 1099.99,
+        "stock": 56,
+        "descripcion": "Celular de alta gama con triple cámara y pantalla fluida.",
+        "imagen": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+        "destacado": true
+    },
+    {
+        "id": 13,
+        "nombre": "Samsung Galaxy S10",
+        "categoria": "celulares",
+        "precio": 699.99,
+        "stock": 19,
+        "descripcion": "Celular con pantalla curva, gran cámara y excelente rendimiento.",
+        "imagen": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 14,
+        "nombre": "Samsung Galaxy S8",
+        "categoria": "celulares",
+        "precio": 499.99,
+        "stock": 0,
+        "descripcion": "Celular elegante con pantalla sin bordes y muy buena cámara.",
+        "imagen": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 15,
+        "nombre": "Realme C35",
+        "categoria": "celulares",
+        "precio": 149.99,
+        "stock": 48,
+        "descripcion": "Celular económico con buena batería, ideal para el uso diario.",
+        "imagen": "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 16,
+        "nombre": "MacBook Pro 14 pulgadas",
+        "categoria": "notebooks",
+        "precio": 1999.99,
+        "stock": 24,
+        "descripcion": "Notebook potente para diseño, edición y programación.",
+        "imagen": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 17,
+        "nombre": "Asus Zenbook Pro Dual Screen",
+        "categoria": "notebooks",
+        "precio": 1799.99,
+        "stock": 45,
+        "descripcion": "Notebook con doble pantalla para trabajar en varias cosas a la vez.",
+        "imagen": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 18,
+        "nombre": "Lenovo Yoga 920",
+        "categoria": "notebooks",
+        "precio": 1099.99,
+        "stock": 40,
+        "descripcion": "Notebook convertible: se dobla por completo y se usa como tablet.",
+        "imagen": "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 19,
+        "nombre": "iPad Mini",
+        "categoria": "tablets",
+        "precio": 499.99,
+        "stock": 47,
+        "descripcion": "Tablet compacta y liviana, perfecta para leer, dibujar y mirar series.",
+        "imagen": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 20,
+        "nombre": "Samsung Galaxy Tab S8 Plus",
+        "categoria": "tablets",
+        "precio": 599.99,
+        "stock": 62,
+        "descripcion": "Tablet de pantalla grande para trabajar, estudiar y entretenerte.",
+        "imagen": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 21,
+        "nombre": "Samsung Galaxy Tab",
+        "categoria": "tablets",
+        "precio": 349.99,
+        "stock": 92,
+        "descripcion": "Tablet práctica para toda la familia, con buena pantalla y batería.",
+        "imagen": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 22,
+        "nombre": "Apple Watch Series 4",
+        "categoria": "accesorios",
+        "precio": 349.99,
+        "stock": 33,
+        "descripcion": "Reloj inteligente para seguir tu actividad física y recibir notificaciones.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 23,
+        "nombre": "Funda de Silicona iPhone 12",
+        "categoria": "accesorios",
+        "precio": 29.99,
+        "stock": 69,
+        "descripcion": "Funda de silicona suave compatible con MagSafe.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/thumbnail.webp",
+        "destacado": false
+    },
+    {
+        "id": 24,
+        "nombre": "Palo Selfie",
+        "categoria": "accesorios",
+        "precio": 12.99,
+        "stock": 11,
+        "descripcion": "Palo selfie extensible para sacar las mejores fotos.",
+        "imagen": "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/thumbnail.webp",
+        "destacado": false
+    }
+]

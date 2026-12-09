@@ -8,6 +8,7 @@ document.querySelector(".header").innerHTML=`
             <h1>Tienda JS</h1>
             <p>Tu tienda de electrónica</p>
        </div>
+       <button class="btn-tema"><i class="fas fa-circle-half-stroke"></i></button>
        `;
 
 document.querySelector(".nav-menu-ppal").innerHTML=`
@@ -24,8 +25,15 @@ document.querySelector(".nav-menu-ppal").innerHTML=`
             <li><a href="${ubicacionArchivo}pages/productos.html"><i class="fas fa-store"></i> <p>Productos</p></a></li>
             <li><a href="${ubicacionArchivo}index.html#resenia"><i class="fas fa-comment"></i> <p>Reseñas</p></a></li>
             <li><a href="${ubicacionArchivo}pages/contacto.html"><i class="fas fa-envelope"></i> <p>Contacto</p></a></li>
-            <li><a href="${ubicacionArchivo}pages/carrito.html"><i class="fas fa-shopping-cart"></i> <p>Carrito</p></a></li>
-        </ul>
+<li>
+    <a href="${ubicacionArchivo}pages/carrito.html">
+        <span class="icono-carrito">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="contador-carrito">0</span>
+        </span>
+        <p>Mi Carrito</p>
+    </a>
+</li>        </ul>
         `;
 
 document.querySelector(".footer").innerHTML = `
@@ -51,3 +59,30 @@ document.querySelector(".footer").innerHTML = `
         </ul>
     </div>
 `;
+
+const raiz = document.documentElement; // la etiqueta <html>
+
+// Al cargar: si había guardado el claro, lo aplico
+if (localStorage.getItem("tema") === "claro") {
+    raiz.classList.add("modo-claro");
+}
+
+// Al hacer clic: cambio el tema y lo guardo
+document.querySelector(".btn-tema").addEventListener("click", () => {
+    const esClaro = raiz.classList.toggle("modo-claro");
+    localStorage.setItem("tema", esClaro ? "claro" : "oscuro");
+});
+
+// Muestra cuántos productos hay en el carrito
+function actualizarContador() {
+    const guardado = JSON.parse(localStorage.getItem("carrito")) || [];
+    let total = 0;
+
+    for (const item of guardado) {
+        total += item.cantidad;
+    }
+
+    document.querySelector(".contador-carrito").textContent = total;
+}
+
+actualizarContador();   // al cargar la página

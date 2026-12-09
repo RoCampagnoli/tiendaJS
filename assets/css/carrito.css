@@ -1,0 +1,111 @@
+ 
+    
+ 
+    /* paneles azules */
+    .carrito-section{
+                background-color: var(--color-secondary);
+        padding: 1rem;
+        margin: 1rem;
+        border-radius: var(--border-radius);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .carrito-section{
+                min-width: 0;   /* deja que el panel se achique en pantallas chicas */
+
+        overflow-x: auto;   /* si no entra, se desliza de costado */
+
+        .tabla-container{
+            width: 100%;
+            overflow-x: auto;
+        
+            .tabla{
+                width: 100%;
+                border-collapse: collapse;
+
+                    th, td{
+                        padding: 1rem;
+                        text-align: center;
+                        border-bottom: 1px solid var(--color-primary);
+                    }
+                    tbody td{
+                        
+                        border-radius: var(--border-radius);
+                        font-size: 1.2rem;
+                    }
+
+                    tfoot td{
+                        color: var(--color-quaternary);
+                        font-size: 1.3rem;
+                        font-weight: bold;
+                        border-bottom: none;
+                    }
+                    .prod-tabla-img{
+                        width: 50px;
+                        border-radius: var(--border-radius);
+                    }
+            }
+            
+        }
+    }
+
+
+
+
+    .botones{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+    
+   .btn-borrar, .btn-borrar-prod, .btn-confirmar{
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+} 
+ 
+.btn-borrar, .btn-borrar-prod{
+    background-color: var(--color-danger);
+    
+}
+.btn-confirmar{
+    background-color: var(--color-success);
+
+}
+
+.btn-borrar, .btn-confirmar{
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+}
+
+.btn-borrar-prod{
+    padding: 0.8rem;
+    font-size: 1rem;
+}
+
+.btn-borrar:disabled, .btn-confirmar:disabled{
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.cantidad{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.btn-sumar, .btn-restar{
+    background-color: var(--color-quaternary);
+    padding: 0.5rem;
+    cursor: pointer;
+    i{    color: var(--color-text-secondary);}
+}
+
+.btn-sumar:disabled, .btn-restar:disabled{
+    opacity: 0.4;
+    cursor: not-allowed;
+}

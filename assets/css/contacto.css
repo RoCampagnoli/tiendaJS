@@ -1,4 +1,4 @@
-@import "/variables.css";
+@import "./variables.css";
 
 .div-contacto{
     display: grid;
@@ -82,7 +82,7 @@
     }
 
     .btn-form{
-        background-color: var(--color-tertiary);
+        background-color: var(--color-quaternary);
         font-family: var(--font-secondary);
         font-size: 1.2rem;
         color: var(--color-text-secondary);
@@ -91,5 +91,8 @@
         border: none;
         cursor: pointer;
         transition: all 0.3s ease-in-out;
+    }
+     input, textarea{
+        color: var(--color-text-secondary);
     }
 }

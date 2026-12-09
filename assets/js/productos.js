@@ -42,18 +42,21 @@ const catalogo = {
         }
     ]
 };
-
-// Recibe UN producto y devuelve el HTML de su tarjeta
 function crearTarjeta(producto) {
+     // si la imagen es un link la uso tal cual, si no, le agrego la carpeta
+    const imagen = producto.imagen.startsWith("http")
+        ? producto.imagen
+        : `${ubicacionArchivo}assets/img/${producto.imagen}`;
     return `
         <article class="prod-dest">
-            <img src="${ubicacionArchivo}assets/img/${producto.imagen}" alt="${producto.nombre}">
+            <img src="${imagen}" alt="${producto.nombre}">
             <h4 class="titulo-producto">${producto.nombre}</h4>
-            <p>${producto.descripcion}</p>
+                 <p>${producto.descripcion}</p>
+            ${producto.stock === 0 ? `<p class="sin-stock">(Sin stock)</p>` : ""}
+            <div class="precio">
             <div class="precio">
                 <h5>$${producto.precio}</h5>
-                <i class="fas fa-cart-plus" data-id="${producto.id}"></i>
-            </div>
+        <button class="btn-agregar" data-id="${producto.id}"><i class="fas fa-cart-plus"></i></button>            </div>
         </article>
     `;
 }
@@ -63,16 +66,43 @@ function mostrarProductos(lista, contenedor) {
     contenedor.innerHTML = lista.map(crearTarjeta).join("");//el join es para unirlos, para que lo devuelva tipo texto separado por comillas, sino que lo devuelve como un string concatenado.
 }
 
-// INDEX: solo los destacados
-const contenedorDestacados = document.querySelector(".productos-dest-div");
 
-if (contenedorDestacados) {
-    const destacados = catalogo.productos.filter(p => p.destacado);
-    mostrarProductos(destacados, contenedorDestacados);
+// PASO 4: dibuja las tarjetas en la página
+function dibujarTarjetas() {
+    // INDEX: solo los destacados
+    const contenedorDestacados = document.querySelector(".productos-dest-div");
+
+    if (contenedorDestacados) {
+        const destacados = catalogo.productos.filter(p => p.destacado);
+        mostrarProductos(destacados, contenedorDestacados);
+    }
+
+    // PRODUCTOS: cada contenedor muestra los de su categoría
+    document.querySelectorAll("[data-categoria]").forEach(contenedor => {
+        const lista = catalogo.productos.filter(p => p.categoria === contenedor.dataset.categoria);
+        mostrarProductos(lista, contenedor);
+    });
+}
+// PASOS 2 y 3: intenta traer el JSON
+
+async function cargarProductos() {
+    try {
+        const respuesta = await fetch(`${ubicacionArchivo}assets/data/productos.json`);
+
+        if (!respuesta.ok) {
+            throw new Error("No se encontró el archivo ");
+        }
+        catalogo.productos = await respuesta.json();   // llegó: reemplazo el catálogo
+
+    } catch (error) {
+        console.error("No cargó el JSON, uso el catálogo:", error);
+    }
+        dibujarTarjetas();   // con lo que haya: el JSON o el catálogo
+
 }
 
-// PRODUCTOS: cada contenedor muestra los de su categoría
-document.querySelectorAll("[data-categoria]").forEach(contenedor => {
-    const lista = catalogo.productos.filter(p => p.categoria === contenedor.dataset.categoria);
-    mostrarProductos(lista, contenedor);
-});
+const productosListos = cargarProductos();
+
+
+
+

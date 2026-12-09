@@ -6,11 +6,17 @@
 }
 
 :root{
+     --color-fondo: #000000;
+    --color-titulo: #ffffff;
     /*banners*/
-    --color-primary: #677dec;
-    --color-secondary: #1d36af;
-    --color-tertiary: #FCE47F;
-    --color-quaternary: #ec67df;
+    /*banners*/
+    --color-primary: #1d36af;      /* azul claro: header y footer (igual) */
+    --color-secondary: #677dec;    /* azul oscuro: nav y paneles (igual) */
+    --color-tertiary:#d6deff;     /* celeste: tarjetas y reseñas */
+    --color-quaternary: #FCE47F;   /* amarillo del logo: detalles */
+    --color-danger: #d62839;       /* rojo: borrar */
+    --color-success: #2e7d4f;      /* verde: confirmar */
+
 
 /*textos*/
     --color-text-primary: #ffffff;
@@ -21,5 +27,9 @@
 
 /*bordes*/
     --border-radius: 1.2rem;
+}
 
+:root.modo-claro{
+    --color-fondo: #f5f5f5;
+    --color-titulo: #1d36af;
 }

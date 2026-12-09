@@ -8,7 +8,11 @@
     "menu-lateral prod1 prod1 prod1"
     "menu-lateral prod2 prod2 prod2"
     "menu-lateral prod3 prod3 prod3"
-    "menu-lateral prod4 prod4 prod4";
+    "menu-lateral prod4 prod4 prod4"
+     "menu-lateral prod5 prod5 prod5"
+    "menu-lateral prod6 prod6 prod6"
+    "menu-lateral prod7 prod7 prod7"
+    "menu-lateral prod8 prod8 prod8";
     border-radius: var(--border-radius);
 }
 .productos-section{
@@ -58,13 +62,20 @@
 .prod4{
     grid-area: prod4;
 }
-
+.prod5{ grid-area: prod5; }
+.prod6{ grid-area: prod6; }
+.prod7{ grid-area: prod7; }
+.prod8{ grid-area: prod8; }
 
 .titulo-seccion{
     background-color: var(--color-quaternary);
+    color: var(--color-text-secondary);
   padding: 1rem;
     margin: 1rem;
     border-radius: var(--border-radius);
+    i{
+        color: var(--color-text-secondary);
+    }
 }
 
 .titulo-producto{

@@ -2,10 +2,35 @@
 
 
 body{
-    background: var(--color-text-secondary);
+    background: var(--color-fondo);
     margin:0.5rem;
 }
 
+/* títulos que van sobre el fondo */
+    h2, h2 i{
+        color: var(--color-titulo);
+    }
+   
+button{
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.6);
+    transition: transform 0.1s, box-shadow 0.1s, filter 0.1s;
+}
+
+/* al pasar el mouse: se aclara un poco */
+button:hover:not(:disabled){
+    filter: brightness(1.1);
+}
+
+/* al apretarlo: se hunde */
+button:active:not(:disabled){
+    transform: translateY(4px);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+.prod-dest, .resenia-article{
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.6);
+}
 .logo{
     width: 100px;
      height: auto;
@@ -21,8 +46,17 @@ body{
 }
 .header h1{
     font-size: 3rem;
-    background-color: var(--color-primary);
-    color: var(--color-text-secondary);
+    background-color: var(--color-qu);
+    color: var(--color-quaternary);
+}
+.btn-tema{
+    margin-left: auto;   /* lo manda a la derecha del header */
+    background-color: var(--color-secondary);
+    padding: 0.8rem;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
 }
 
 .nav-menu-ppal{
@@ -53,8 +87,9 @@ body{
 }
 
 .banner{
-    height: 600px;
+    height: 500px;
     color: var(--color-text-secondary);
+    background-color: #000000;  
     background-image: url('../img/banner.png');
     border-radius: var(--border-radius);
     background-size:contain;
@@ -117,7 +152,7 @@ body{
         height: auto;
         border-radius: var(--border-radius);
     }
-    h4,p,h5,i{
+    h4,p,h5{
         color: #000000;
     }
     h4{
@@ -127,6 +162,7 @@ body{
     p{
         font-size:1.2rem;
     }
+
     .precio{
         display: flex;
         flex-direction: row;
@@ -139,14 +175,33 @@ body{
             padding: 0.5rem;
             font-size:2.5rem;
         }
-        i{
-            background-color: var(--color-primary);
-            font-size: 2rem;
+       
+        .btn-agregar{
+    background-color: var(--color-quaternary);
             padding: 1rem;
-            border-radius:var(--border-radius);
+            border:none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            i{
+                    color:var(--color-text-secondary);
+
+                font-size: 2rem;
+            }
         }
-    }
+        .btn-agregar:disabled,
+.btn-agregar:disabled i{
+    cursor: not-allowed;
+}
+
+.btn-agregar:disabled{
+    opacity: 0.4;
+}
     
+    }
+}
+.prod-dest .sin-stock{
+    color: var(--color-danger);
+    font-weight: bold;
 }
 
 .resenia-section{
@@ -163,10 +218,14 @@ body{
             flex-direction: column;
             justify-content: space-around;
             max-width: 500px;
-            background-color: var(--color-quaternary);
+            background-color: var(--color-tertiary);
             padding: 1rem;
             margin: 1rem;
             border-radius: var(--border-radius);
+             .estrellas i{
+                color: var(--color-quaternary);      /* amarillo por dentro */
+                -webkit-text-stroke: 1px #000000;    /* borde negro */
+            }
 
             .cliente{
                 display: flex;
@@ -186,6 +245,7 @@ body{
                 font-size:1.2rem;
 
             }
+            i{-webkit-text-stroke: 1px #000000; }
             h5{
                 font-family: var(--font-secondary);
             }
@@ -272,6 +332,37 @@ body{
     }
     }
 }
+
+.icono-carrito{
+    position: relative;
+}
+
+.contador-carrito{
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 1rem;
+    height: 1rem;
+    border-radius: 1rem;
+    background-color: var(--color-quaternary);
+    color: #000000;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.fa-cart-plus{
+    cursor: pointer;
+}
+
+.prod-dest .precio .btn-agregar.agregado,
+.prod-dest .precio .btn-agregar.agregado i{
+    background-color: var(--color-success);
+    color: var(--color-text-primary);
+}
+
 
 
 @media(max-width:1150px){
