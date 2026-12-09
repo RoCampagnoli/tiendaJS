@@ -397,6 +397,9 @@ button:active:not(:disabled){
 }
 
 @media(max-width:850px){
+     .nav-menu-ppal .lista-menu-ppal li a p{
+        display: none;
+    }
     .banner{
         p{
         font-size:20px;

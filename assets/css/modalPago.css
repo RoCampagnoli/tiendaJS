@@ -1,7 +1,7 @@
 .modal-pago{
     width: 500px;
-        max-width: 90%;   /* para que entre en el celu */
-
+    box-sizing: border-box;   /* el padding cuenta dentro del ancho */
+    max-width: 90%;   /* para que entre en el celu */
     margin: auto;   /* lo centra */
     padding: 2rem;
     background-color: var(--color-secondary);
@@ -82,4 +82,49 @@
     border: none;
     border-radius: var(--border-radius);
     cursor: pointer;
+}
+
+/* CELU */
+@media (max-width:590px){
+    .modal-pago{
+        width: 300px;
+        padding: 1.2rem;
+    }
+    .modal-pago .btn-cerrar{
+        top: 0.5rem;
+        right: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    #form-pago{
+        gap: 0.7rem;
+
+        h3{
+            padding-bottom: 0.7rem;
+        }
+        .mediosP{
+            gap: 0.8rem;
+            padding: 0.7rem;
+            font-size: 1rem;
+
+            label{
+                width: 200px;
+            }
+            label input[type="radio"]{
+                width: 1.1rem;
+                height: 1.1rem;
+            }
+            label i{
+                font-size: 1.2rem;
+            }
+        }
+        .total-pago, .total-pago span{
+            font-size: 1.2rem;
+        }
+        .btn-confirmar{
+            margin-top: 0;
+            padding: 0.7rem;
+            font-size: 1rem;
+        }
+    }
 }
